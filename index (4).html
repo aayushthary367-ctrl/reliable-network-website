@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Reliable Network Pvt Ltd - Electronics showroom">
+  <title>Reliable Network Pvt Ltd | Electronics Showroom</title>
+  <style>
+
+    :root{--navy:#071a36;--navy2:#0c2a52;--blue:#155eef;--ink:#10213a;--muted:#66758b;--bg:#f4f7fb;--white:#fff;--line:#e4eaf2;--green:#16a34a}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+    a{text-decoration:none;color:inherit}
+    .topbar{background:#041126;color:#dce8fa;text-align:center;padding:8px 14px;font-size:12px}
+    .header{background:var(--navy);color:white;position:sticky;top:0;z-index:50;box-shadow:0 5px 18px #06152b22}
+    .header-inner{max-width:1180px;margin:auto;padding:15px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:11px;min-width:0}
+    .brand-mark{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#4d9cff,#155eef);display:grid;place-items:center;font-weight:900;font-size:20px;box-shadow:0 6px 18px #155eef55}
+    .brand-name{font-size:17px;font-weight:800;letter-spacing:.2px;line-height:1.15}
+    .brand-sub{font-size:10px;color:#a9c2e6;letter-spacing:1.6px;margin-top:4px}
+    .nav{display:flex;align-items:center;gap:23px;font-size:13px;color:#e8f0fc}
+    .nav a:hover{color:#8ec5ff}
+    .nav-cta{background:#fff;color:var(--navy)!important;padding:10px 15px;border-radius:9px;font-weight:700}
+    .menu-btn{display:none;background:transparent;color:white;border:1px solid #ffffff44;border-radius:8px;padding:8px 11px;font-size:20px}
+    .hero{background:radial-gradient(circle at 80% 20%,#1b4d86 0,transparent 34%),linear-gradient(120deg,#06152d,#0b2d57 68%,#123e70);color:white;overflow:hidden}
+    .hero-inner{max-width:1180px;margin:auto;padding:68px 20px 64px;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:35px}
+    .eyebrow{color:#8dc6ff;font-size:12px;letter-spacing:2.2px;font-weight:800;text-transform:uppercase}
+    .hero h1{font-size:clamp(34px,5vw,58px);line-height:1.06;margin:15px 0 16px;letter-spacing:-1.5px}
+    .hero p{color:#d1e0f4;line-height:1.7;max-width:590px;font-size:16px}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:10px;padding:13px 18px;font-weight:800;font-size:14px;cursor:pointer}
+    .btn-primary{background:#fff;color:var(--navy)}
+    .btn-outline{border:1px solid #ffffff70;color:white;background:#ffffff0d}
+    .hero-art{min-height:270px;border:1px solid #ffffff2b;border-radius:24px;background:linear-gradient(145deg,#ffffff18,#ffffff05);padding:22px;display:grid;grid-template-columns:1fr 1fr;gap:12px;transform:rotate(1deg)}
+    .art-tile{border-radius:16px;background:#ffffff12;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:105px;color:white;font-size:42px}
+    .art-tile span{font-size:12px;color:#d6e7fb;font-weight:700;margin-top:8px}
+    .section{max-width:1180px;margin:auto;padding:48px 20px}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:22px}
+    .section-kicker{color:var(--blue);font-size:11px;font-weight:900;letter-spacing:1.8px;text-transform:uppercase}
+    h2{font-size:29px;margin:7px 0 0;color:var(--navy)}
+    .section-note{color:var(--muted);font-size:13px;line-height:1.5}
+    .categories{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+    .category{background:white;border:1px solid var(--line);border-radius:15px;padding:18px 10px;text-align:center;cursor:pointer;transition:.2s}
+    .category:hover,.category.active{border-color:#8bb8ff;box-shadow:0 8px 22px #0d3b7512;transform:translateY(-2px)}
+    .category .emoji{font-size:30px;display:block;margin-bottom:9px}
+    .category strong{font-size:12px;color:var(--navy)}
+    .toolbar{display:flex;gap:12px;align-items:center;margin:18px 0 22px;flex-wrap:wrap}
+    .search{flex:1;min-width:210px;border:1px solid var(--line);border-radius:10px;padding:13px 15px;font-size:14px;background:white;outline:none}
+    .search:focus{border-color:#7eafff;box-shadow:0 0 0 3px #155eef12}
+    .filter-select{border:1px solid var(--line);border-radius:10px;padding:13px;background:white;color:var(--ink)}
+    .products{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
+    .product{background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:.2s;display:flex;flex-direction:column}
+    .product:hover{transform:translateY(-4px);box-shadow:0 12px 30px #0b28500f}
+    .product-image{height:175px;background:linear-gradient(145deg,#f0f5fc,#e3ebf6);display:grid;place-items:center;overflow:hidden}
+    .product-image img{width:100%;height:100%;object-fit:contain;padding:12px}
+    .product-emoji{font-size:70px}
+    .product-info{padding:15px;display:flex;flex-direction:column;flex:1}
+    .product-category{font-size:10px;color:var(--blue);font-weight:900;text-transform:uppercase;letter-spacing:1px}
+    .product h3{font-size:15px;margin:8px 0;color:var(--navy)}
+    .product-desc{font-size:12px;color:var(--muted);line-height:1.5;min-height:36px}
+    .product-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px}
+    .price{font-size:13px;font-weight:800;color:var(--navy)}
+    .details-btn{background:#edf4ff;color:#155eef;border:0;padding:9px 11px;border-radius:8px;font-weight:800;font-size:11px;cursor:pointer}
+    .empty{grid-column:1/-1;background:white;padding:30px;text-align:center;border-radius:14px;color:var(--muted)}
+    .trust{background:white;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .trust-inner{max-width:1180px;margin:auto;padding:24px 20px;display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+    .trust-item{display:flex;align-items:center;gap:12px;color:var(--navy);font-weight:800;font-size:13px}
+    .trust-icon{width:40px;height:40px;border-radius:12px;background:#edf4ff;display:grid;place-items:center;font-size:20px}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+    .about-card{background:linear-gradient(135deg,#071a36,#16477d);border-radius:20px;padding:30px;color:white;min-height:220px;display:flex;flex-direction:column;justify-content:center}
+    .about-card strong{font-size:25px;line-height:1.2}
+    .about-card p{color:#d5e5f8;line-height:1.7;font-size:13px}
+    .about-copy p{color:var(--muted);line-height:1.8;font-size:14px}
+    .contact{background:#071a36;color:white}
+    .contact .section-kicker{color:#8dc6ff}
+    .contact h2{color:white}
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px}
+    .contact-card{background:#ffffff0d;border:1px solid #ffffff20;border-radius:16px;padding:22px}
+    .contact-line{display:flex;align-items:flex-start;gap:12px;margin:15px 0;color:#dce8fa;font-size:14px;line-height:1.5}
+    .contact-line b{display:block;color:white;margin-bottom:3px}
+    .contact-buttons{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+    .whatsapp{background:#16a34a;color:white}
+    .mapbtn{background:#fff;color:#071a36}
+    .footer{background:#041126;color:#9eb2cc;text-align:center;padding:20px;font-size:12px}
+    .modal{display:none;position:fixed;inset:0;background:#06152bd9;z-index:100;align-items:center;justify-content:center;padding:18px}
+    .modal.show{display:flex}
+    .modal-box{background:white;width:min(680px,100%);border-radius:18px;overflow:hidden;max-height:90vh;overflow-y:auto;position:relative}
+    .modal-close{position:absolute;right:13px;top:12px;border:0;background:#eaf0f8;border-radius:50%;width:34px;height:34px;font-size:20px;cursor:pointer}
+    .modal-content{padding:25px}
+    .modal-content h3{font-size:23px;color:var(--navy);margin:8px 0}
+    .modal-content p,.modal-content li{color:var(--muted);font-size:14px;line-height:1.65}
+    .modal-content ul{padding-left:20px}
+    @media(max-width:850px){.categories{grid-template-columns:repeat(3,1fr)}.products{grid-template-columns:repeat(2,1fr)}.hero-inner{grid-template-columns:1fr;padding-top:48px}.hero-art{max-width:500px;width:100%;min-height:210px}.about-grid,.contact-grid{grid-template-columns:1fr}}
+    @media(max-width:560px){.header-inner{padding:12px 14px}.brand-name{font-size:14px}.brand-mark{width:37px;height:37px}.menu-btn{display:block}.nav{display:none;position:absolute;top:65px;left:0;right:0;background:#071a36;padding:18px 20px;flex-direction:column;align-items:stretch;gap:17px}.nav.open{display:flex}.hero-inner{padding:42px 17px}.hero p{font-size:14px}.section{padding:37px 15px}.section-head{align-items:flex-start;flex-direction:column}.section h2{font-size:25px}.categories{gap:8px}.category{padding:14px 5px}.category .emoji{font-size:25px}.category strong{font-size:10px}.products{gap:10px}.product-image{height:135px}.product-info{padding:11px}.product h3{font-size:13px}.product-desc{font-size:11px}.product-bottom{align-items:flex-start;flex-direction:column}.details-btn{width:100%}.trust-inner{grid-template-columns:1fr;gap:12px}.hero-art{min-height:175px;padding:12px}.art-tile{min-height:72px;font-size:32px}.art-tile span{font-size:10px}}
+  
+  </style>
+</head>
+<body>
+<div class="topbar">Your trusted destination for everyday electronics</div>
+  
+<header class="header">
+    <div class="header-inner">
+      <a class="brand" href="#home">
+        <span class="brand-mark">RN</span>
+        <span><span class="brand-name">RELIABLE NETWORK</span><span class="brand-sub">PVT LTD · ELECTRONICS</span></span>
+      </a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+      <nav class="nav" id="nav">
+        <a href="#home">Home</a><a href="#categories">Categories</a><a href="#products">Products</a><a href="#about">About Us</a><a href="#contact">Contact</a>
+        <a class="nav-cta" href="https://wa.me/9779801603405?text=Hello%20Reliable%20Network%2C%20I%20want%20to%20ask%20about%20a%20product." target="_blank" rel="noopener">WhatsApp Us</a>
+      </nav>
+    </div>
+  </header>
+
+  
+<main id="home">
+    <section class="hero">
+      <div class="hero-inner">
+        <div>
+          <div class="eyebrow">Reliable Network Pvt Ltd</div>
+          <h1>Technology for<br></br>Everyday Living.</h1>
+          <p>Explore home and lifestyle electronics in one place. Browse our product range and contact our showroom for the latest availability, specifications and prices.</p>
+          <div class="hero-actions"><a class="btn btn-primary" href="#products">Explore Products</a><a class="btn btn-outline" href="https://wa.me/9779801603405?text=Hello%2C%20I%20would%20like%20to%20contact%20Reliable%20Network." target="_blank" rel="noopener">Chat on WhatsApp</a></div>
+        </div>
+        <div class="hero-art" aria-label="Electronics categories">
+          <div class="art-tile">📺<span>Televisions</span></div><div class="art-tile">🧊<span>Refrigerators</span></div>
+          <div class="art-tile">🧺<span>Washing Machines</span></div><div class="art-tile">🔊<span>Audio &amp; Speakers</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="categories">
+      <div class="section-head"><div><div class="section-kicker">Browse by category</div><h2>Shop by Category</h2></div><div class="section-note">Choose a category to explore available products.</div></div>
+      <div class="categories" id="categoryList">
+        <button class="category active" data-category="All"><span class="emoji">✦</span><strong>All Products</strong></button>
+        <button class="category" data-category="Television"><span class="emoji">📺</span><strong>Television</strong></button>
+        <button class="category" data-category="Refrigerator"><span class="emoji">🧊</span><strong>Refrigerator</strong></button>
+        <button class="category" data-category="Washing Machine"><span class="emoji">🧺</span><strong>Washing Machine</strong></button>
+        <button class="category" data-category="Fans"><span class="emoji">🌀</span><strong>Fans</strong></button>
+        <button class="category" data-category="Speakers"><span class="emoji">🔊</span><strong>Speakers</strong></button>
+      </div>
+    </section>
+
+    <section class="section" id="products" style="padding-top:5px">
+      <div class="section-head"><div><div class="section-kicker">Our collection</div><h2>Featured Products</h2></div><div class="section-note">Prices and availability can be confirmed through WhatsApp.</div></div>
+      <div class="toolbar"><input class="search" id="searchInput" type="search" placeholder="Search TVs, fridges, fans..." aria-label="Search products"></input><select class="filter-select" id="sortSelect" aria-label="Sort products"><option value="default">Sort: Featured</option><option value="az">Name: A to Z</option></select></div>
+      <div class="products" id="productGrid"></div>
+    </section>
+
+    <section class="trust"><div class="trust-inner"><div class="trust-item"><span class="trust-icon">✓</span>Product information and support</div><div class="trust-item"><span class="trust-icon">☎</span>Direct showroom enquiries</div><div class="trust-item"><span class="trust-icon">★</span>Electronics for everyday needs</div></div></section>
+
+    <section class="section" id="about">
+      <div class="about-grid">
+        <div class="about-card"><div class="eyebrow">About our showroom</div><strong>Reliable products.<br></br>Helpful service.</strong><p>Welcome to Reliable Network Pvt Ltd. Explore our electronics collection and contact our team for product details and current availability.</p></div>
+        <div class="about-copy"><div class="section-kicker">Who we are</div><h2>Reliable Network Pvt Ltd</h2><p>We help customers discover electronics for their homes and daily lives. Browse the product categories on this website, then contact us to ask about specifications, warranty, stock and pricing.</p><p>Product images and sample listings can be updated as the showroom's actual inventory is confirmed.</p></div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="section">
+        <div class="section-head"><div><div class="section-kicker">Get in touch</div><h2>Visit or Contact Us</h2></div><div class="section-note" style="color:#c2d4ea">Have a question about a product? Send us an enquiry.</div></div>
+        <div class="contact-grid">
+          <div class="contact-card">
+            <div class="contact-line"><span>💬</span><div><b>WhatsApp</b>9801603405</div></div>
+            <div class="contact-line"><span>☎</span><div><b>Telephone</b>046590015</div></div>
+            <div class="contact-line"><span>📍</span><div><b>Showroom location</b>Open the Google Maps location shared by the showroom.</div></div>
+            <div class="contact-buttons"><a class="btn whatsapp" href="https://wa.me/9779801603405?text=Hello%20Reliable%20Network%2C%20I%20have%20a%20question." target="_blank" rel="noopener">WhatsApp Enquiry</a><a class="btn mapbtn" href="https://maps.app.goo.gl/cQ9V9TxQk87mKXDK6?g_st=ac" target="_blank" rel="noopener">Open Google Maps</a></div>
+          </div>
+          <div class="contact-card"><div class="eyebrow">Showroom support</div><h2 style="font-size:24px;margin:10px 0;color:white">Need product details?</h2><p style="color:#c2d4ea;line-height:1.8;font-size:14px">Message us on WhatsApp to confirm product availability, latest price, model information and warranty details.</p><a class="btn whatsapp" href="https://wa.me/9779801603405?text=Hello%2C%20please%20share%20your%20product%20catalogue." target="_blank" rel="noopener">Message the showroom</a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  
+<footer class="footer">© <span id="year"></span> Reliable Network Pvt Ltd. All rights reserved.</footer>
+
+  
+<div class="modal" id="productModal" role="dialog" aria-modal="true" aria-label="Product details">
+    <div class="modal-box"><button class="modal-close" id="modalClose" aria-label="Close">×</button><div class="modal-content" id="modalContent"></div></div>
+  </div>
+
+  
+<script type="text/javascript">
+  //
+  const products = [
+    {name:'Smart LED Television',category:'Television',emoji:'📺',price:'Contact for price',description:'Explore smart TV options for home entertainment.',details:['Ask us about screen sizes and display quality.','Ask about smart features and connectivity.','Warranty and current availability can be confirmed on WhatsApp.']},
+    {name:'Double Door Refrigerator',category:'Refrigerator',emoji:'🧊',price:'Contact for price',description:'Refrigerators for everyday food storage needs.',details:['Ask about capacity and energy features.','Ask about available colours and models.','Warranty and current availability can be confirmed on WhatsApp.']},
+    {name:'Automatic Washing Machine',category:'Washing Machine',emoji:'🧺',price:'Contact for price',description:'Washing machine options for convenient laundry.',details:['Ask about front-load and top-load models.','Ask about capacity and wash programs.','Warranty and current availability can be confirmed on WhatsApp.']},
+    {name:'Ceiling Fan',category:'Fans',emoji:'🌀',price:'Contact for price',description:'Cooling and air circulation options for your room.',details:['Ask about available sizes and designs.','Ask about motor type and power use.','Warranty and current availability can be confirmed on WhatsApp.']},
+    {name:'Bluetooth Speaker',category:'Speakers',emoji:'🔊',price:'Contact for price',description:'Audio options for music and everyday entertainment.',details:['Ask about speaker size and sound features.','Ask about Bluetooth and connectivity options.','Warranty and current availability can be confirmed on WhatsApp.']},
+    {name:'Microwave Oven',category:'Other Electronics',emoji:'♨️',price:'Contact for price',description:'Kitchen appliances for convenient everyday use.',details:['Ask about capacity and cooking functions.','Ask about available models.','Warranty and current availability can be confirmed on WhatsApp.']}
+  ];
+  let selectedCategory='All';
+  const grid=document.getElementById('productGrid');
+  const search=document.getElementById('searchInput');
+  const sort=document.getElementById('sortSelect');
+  function renderProducts(){
+    let list=products.filter(p=>(selectedCategory==='All'||p.category===selectedCategory)&&((p.name+' '+p.category+' '+p.description).toLowerCase().includes(search.value.toLowerCase())));
+    if(sort.value==='az') list.sort((a,b)=>a.name.localeCompare(b.name));
+    grid.innerHTML=list.length?list.map((p,i)=>`<article class="product"><div class="product-image"><span class="product-emoji">${p.emoji}</span></div><div class="product-info"><div class="product-category">${p.category}</div><h3>${p.name}</h3><div class="product-desc">${p.description}</div><div class="product-bottom"><span class="price">${p.price}</span><button class="details-btn" data-index="${products.indexOf(p)}">View Details</button></div></div></article>`).join(''):'<div class="empty">No matching products. Try another search or category.</div>';
+    grid.querySelectorAll('.details-btn').forEach(btn=>btn.addEventListener('click',()=>showDetails(products[Number(btn.dataset.index)])));
+  }
+  function showDetails(p){
+    const message=encodeURIComponent('Hello Reliable Network, I want details about '+p.name+'.');
+    document.getElementById('modalContent').innerHTML=`<div class="product-category">${p.category}</div><h3>${p.emoji} ${p.name}</h3><p>${p.description}</p><h4>Product information</h4><ul>${p.details.map(d=>'<li>'+d+'</li>').join('')}</ul><p><b>${p.price}</b></p><a class="btn whatsapp" href="https://wa.me/9779801603405?text=${message}" target="_blank" rel="noopener">Ask on WhatsApp</a>`;
+    document.getElementById('productModal').classList.add('show');
+  }
+  document.getElementById('categoryList').querySelectorAll('.category').forEach(btn=>btn.addEventListener('click',()=>{
+    selectedCategory=btn.dataset.category;
+    document.querySelectorAll('.category').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');renderProducts();
+  }));
+  search.addEventListener('input',renderProducts);sort.addEventListener('change',renderProducts);
+  document.getElementById('modalClose').addEventListener('click',()=>document.getElementById('productModal').classList.remove('show'));
+  document.getElementById('productModal').addEventListener('click',e=>{if(e.target.id==='productModal')e.currentTarget.classList.remove('show')});
+  document.getElementById('menuBtn').addEventListener('click',()=>document.getElementById('nav').classList.toggle('open'));
+  document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>document.getElementById('nav').classList.remove('open')));
+  document.getElementById('year').textContent=new Date().getFullYear();
+  renderProducts();
+  //
+  </script>
+
+</body>
+</html>
